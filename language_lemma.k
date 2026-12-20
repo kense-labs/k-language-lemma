@@ -1,7 +1,7 @@
 namespace language_lemma;
 
 import std;
-import .internal.core;
+import .internal.language_lemma_core;
 
 struct LemmaResult {
     ok:       bool = false,
@@ -23,16 +23,16 @@ fn lemmatize(word: const u8[:], min_stem: i64) -> LemmaResult {
         let sl: i64 = if word == "went" { 2 } else if word == "better" { 4 } else { 5 };
         return LemmaResult { ok: true, rc: 0, stem_len: sl, rule_id: 1 };
     }
-    if word.len >= min_stem + 3 && core::ends_with_bytes(word, "ies") {
+    if word.len >= min_stem + 3 && language_lemma_core::ends_with_bytes(word, "ies") {
         return LemmaResult { ok: true, rc: 0, stem_len: word.len - 2, rule_id: 2 };
     }
-    if word.len >= min_stem + 3 && core::ends_with_bytes(word, "ing") {
+    if word.len >= min_stem + 3 && language_lemma_core::ends_with_bytes(word, "ing") {
         return LemmaResult { ok: true, rc: 0, stem_len: word.len - 3, rule_id: 3 };
     }
-    if word.len >= min_stem + 2 && core::ends_with_bytes(word, "ed") {
+    if word.len >= min_stem + 2 && language_lemma_core::ends_with_bytes(word, "ed") {
         return LemmaResult { ok: true, rc: 0, stem_len: word.len - 2, rule_id: 4 };
     }
-    if word.len >= min_stem + 1 && core::ends_with_bytes(word, "s") && !core::ends_with_bytes(word, "ss") {
+    if word.len >= min_stem + 1 && language_lemma_core::ends_with_bytes(word, "s") && !language_lemma_core::ends_with_bytes(word, "ss") {
         return LemmaResult { ok: true, rc: 0, stem_len: word.len - 1, rule_id: 5 };
     }
     return LemmaResult { ok: true, rc: 0, stem_len: word.len, rule_id: 0 };

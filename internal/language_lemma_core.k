@@ -1,4 +1,4 @@
-namespace core;
+namespace language_lemma_core;
 
 import std;
 
