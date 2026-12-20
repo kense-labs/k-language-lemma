@@ -1,0 +1,8 @@
+{
+  "scope": "基于规则与不规则词表的英文词形还原器（支持 -ies/-ing/-ed/-s 形态剥离与最短词干保护）。",
+  "domain": "词干最短保护长度与规则/不规则/短词样本共 24 组状态。",
+  "mutant": [
+    "    if word.len == 0 || min_stem < 2 {",
+    "    if word.len == 0 || min_stem <= 2 {"
+  ]
+}
