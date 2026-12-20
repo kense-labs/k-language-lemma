@@ -1,6 +1,6 @@
 # k-language-lemma
 
-K1750 · 词形还原 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1750 · 词形还原 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 基于规则与不规则词表的英文词形还原器（支持 -ies/-ing/-ed/-s 形态剥离与最短词干保护）。
 
@@ -11,7 +11,7 @@ K1750 · 词形还原 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import language_lemma;`：
 
 ```sh
-k add kense-labs/k-language-lemma --version "^0.1.0"
+k add kense-labs/k-language-lemma --version "^0.1.1"
 k lock
 k audit
 ```
