@@ -10,12 +10,12 @@ struct LemmaResult {
     rule_id:  i64  = 0, // 0=identity, 1=irregular, 2=-ies, 3=-ing, 4=-ed, 5=-s
 }
 
-fn lemma_diagnostic(rc: i64) -> const u8[:] {
+inline fn lemma_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "empty word or min_stem < 2";
 }
 
-fn lemmatize(word: const u8[:], min_stem: i64) -> LemmaResult {
+inline fn lemmatize(word: const u8[:], min_stem: i64) -> LemmaResult {
     if word.len == 0 || min_stem < 2 {
         return LemmaResult { ok: false, rc: 1, .. };
     }
